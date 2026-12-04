@@ -90,11 +90,7 @@ func init() {
 			if len(commands) > 0 {
 				kind = commands[0]
 			}
-			if kind == "config" {
-				helpConfig()
-			} else {
-				help()
-			}
+			snowtifyHelp(kind)
 
 			os.Exit(0)
 		case "-v", "--version":
@@ -153,7 +149,7 @@ func init() {
 	}
 
 	if len(commands) < 1 {
-		help()
+		snowtifyHelp("")
 		cmd.CheckUpdate(version)
 		os.Exit(0)
 	}
@@ -325,7 +321,7 @@ func main() {
 
 	cmd.InitPaths()
 
-	utils.PrintBold(productName + " v" + version)
+	utils.PrintHeader(productName, "v"+version)
 	if slices.Contains(commands, "upgrade") || slices.Contains(commands, "update") {
 		updateStatus := cmd.Update(version)
 		spotifyPath := filepath.Join(cmd.GetSpotifyPath(), "Apps")

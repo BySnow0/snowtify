@@ -524,7 +524,7 @@ function createUpdateContent({ currentVersion, latestVersion, releaseUrl, releas
 }
 
 async function showManualUpdate(currentVersion) {
-  const response = await fetch("https://api.github.com/repos/SnoW-099/snowtify/releases/latest", {
+  const response = await fetch("https://api.github.com/repos/BySnow0/snowtify/releases/latest", {
     headers: { Accept: "application/vnd.github+json" },
   });
   if (!response.ok) throw new Error(`GitHub returned ${response.status}`);

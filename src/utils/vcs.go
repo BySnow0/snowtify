@@ -16,7 +16,7 @@ type GithubRelease struct {
 
 func FetchLatestTag() (string, error) {
 	client := &http.Client{Timeout: 30 * time.Second}
-	res, err := client.Get("https://api.github.com/repos/SnoW-099/snowtify/releases/latest")
+	res, err := client.Get("https://api.github.com/repos/BySnow0/snowtify/releases/latest")
 	if err != nil {
 		return "", err
 	}

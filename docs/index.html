@@ -3,247 +3,209 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snowtify — Your Spotify, below zero</title>
+    <title>Snowtify — Spotify, below zero</title>
     <meta name="description" content="Themes, extensions and Marketplace for Spotify that repair themselves after every Spotify update and update from inside Spotify." />
-    <meta name="theme-color" content="#05090c" />
-    <meta property="og:title" content="Snowtify — Your Spotify, below zero" />
-    <meta property="og:description" content="Spotify customization that survives Spotify updates. Your themes and extensions, always back." />
+    <meta name="theme-color" content="#04080b" />
+    <meta property="og:title" content="Snowtify — Spotify, below zero" />
+    <meta property="og:description" content="Customize Spotify once. It stays that way." />
     <meta property="og:image" content="https://snowtify.netlify.app/assets/snowtify-icon.png" />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="assets/snowtify-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-    <script src="app.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="home.css" />
+    <script src="home.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
-    <header class="topbar">
-      <div class="wrap">
-        <a class="brand" href="index.html" aria-label="Snowtify">
-          <img src="assets/snowtify-icon.png" alt="" width="28" height="28" />
-          <span>Snowtify</span>
-        </a>
-        <nav class="topnav" aria-label="Main">
-          <a href="#repair" data-i18n="nav.repair">Auto-repair</a>
-          <a href="#updates" data-i18n="nav.updates">Updates</a>
-          <a href="#features" data-i18n="nav.features">Features</a>
-          <a href="#themes" data-i18n="nav.themes">Themes</a>
-          <a href="docs.html" data-i18n="nav.docs">Docs</a>
-        </nav>
-        <div class="top-actions">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-lang="es" aria-pressed="false">ES</button>
-          </div>
-          <a class="icon-link" href="https://github.com/SnoW-099/snowtify" target="_blank" rel="noreferrer" aria-label="GitHub"><i data-lucide="github"></i></a>
-          <a class="btn btn-primary btn-sm" href="#install" data-i18n="nav.install">Install</a>
+    <header class="nav" data-nav>
+      <a class="brand" href="index.html" aria-label="Snowtify">
+        <img src="assets/snowtify-icon.png" alt="" width="22" height="22" />
+        <span>Snowtify</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#repair" data-i18n="nav.repair">Self-repair</a>
+        <a href="#updates" data-i18n="nav.updates">Updates</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      </nav>
+      <div class="nav-end">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
         </div>
+        <a class="gh" href="https://github.com/BySnow0/snowtify" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </div>
     </header>
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero">
-        <canvas class="snow" aria-hidden="true"></canvas>
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <a class="release-pill" href="https://github.com/SnoW-099/snowtify/releases/latest" target="_blank" rel="noreferrer">
-              <span class="tag" data-i18n="hero.new">New</span>
-              <span data-i18n="hero.pill">Self-repair and in-app updates</span>
-              <span class="version" data-version>v2.46.7-snow.2</span>
-            </a>
-            <h1><span data-i18n="hero.title1">Your Spotify,</span><br /><span class="accent" data-i18n="hero.title2">below zero.</span></h1>
-            <p class="hero-lead" data-i18n="hero.lead">Themes, extensions and Marketplace for Spotify — and when Spotify updates itself, Snowtify puts everything back on its own.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#install"><i data-lucide="download"></i><span data-i18n="hero.install">Install for Windows</span></a>
-              <a class="btn btn-ghost" href="docs.html"><i data-lucide="book-open"></i><span data-i18n="hero.docs">Read the docs</span></a>
-            </div>
-            <div class="install-box" id="install">
-              <span class="prompt">PS&gt;</span>
-              <code id="install-cmd">iwr -useb https://raw.githubusercontent.com/SnoW-099/snowtify/main/install.ps1 | iex</code>
-              <button class="copy-btn" type="button" data-copy="install-cmd"><i data-lucide="copy"></i><span data-i18n="copy">Copy</span></button>
-            </div>
-            <p class="install-hint" data-i18n="hero.hint">Paste it in PowerShell as your normal user. Your current themes and extensions are kept.</p>
+      <section class="hero" data-hero>
+        <div class="hero-copy">
+          <a class="release" href="https://github.com/BySnow0/snowtify/releases/latest" target="_blank" rel="noreferrer" data-rise>
+            <span class="pulse" aria-hidden="true"></span>
+            <span data-version>v2.46.7-snow.2</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">Self-repair &amp; in-app updates</span>
+          </a>
+          <h1 data-split>
+            <span data-i18n="hero.t1">Spotify,</span>
+            <em data-i18n="hero.t2">below zero.</em>
+          </h1>
+          <p class="lead" data-rise data-i18n="hero.lead">Themes, extensions and Marketplace for Spotify. Customize it once — it stays that way, even after Spotify updates.</p>
+          <div class="cmd" data-rise>
+            <span class="cmd-prompt" aria-hidden="true">PS&gt;</span>
+            <code id="cmd-hero">iwr -useb https://raw.githubusercontent.com/BySnow0/snowtify/main/install.ps1 | iex</code>
+            <button type="button" class="copy" data-copy="cmd-hero" aria-label="Copy">
+              <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+              <svg class="i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>
+            </button>
           </div>
+          <p class="hint" data-rise data-i18n="hero.hint">Windows · PowerShell · your themes and extensions are kept</p>
+        </div>
 
-          <div class="demo reveal" aria-label="Snowtify updating itself inside Spotify" role="img">
-            <div class="demo-bar"><i></i><i></i><i></i></div>
-            <div class="demo-app" aria-hidden="true">
-              <div class="demo-side">
-                <span class="sk" style="width: 60%"></span>
-                <span class="sk" style="width: 45%"></span>
-                <span class="sk" style="width: 70%; margin-bottom: 8px"></span>
-                <div class="sk-row"><span class="sk-thumb"></span><span class="sk" style="width: 70%"></span></div>
-                <div class="sk-row"><span class="sk-thumb"></span><span class="sk" style="width: 55%"></span></div>
-                <div class="sk-row"><span class="sk-thumb"></span><span class="sk" style="width: 62%"></span></div>
-                <div class="sk-row"><span class="sk-thumb"></span><span class="sk" style="width: 48%"></span></div>
+        <div class="stage" data-stage>
+          <div class="frame" data-frame>
+            <div class="frame-glow" aria-hidden="true"></div>
+            <div class="app" data-app role="img" aria-label="Spotify with the Snowtify Frost theme">
+              <aside class="app-side">
+                <div class="app-dots"><i></i><i></i><i></i></div>
+                <div class="app-nav">
+                  <span class="on"><svg viewBox="0 0 16 16"><path d="M2.5 7.2 8 2.5l5.5 4.7V13a.5.5 0 0 1-.5.5h-3v-4H6v4H3a.5.5 0 0 1-.5-.5Z"/></svg>Home</span>
+                  <span><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Search</span>
+                </div>
+                <div class="app-lib">
+                  <p>Your Library</p>
+                  <div class="row"><b class="cv c1"></b><span><strong>Liked Songs</strong><small>Playlist · 412 songs</small></span></div>
+                  <div class="row"><b class="cv c2"></b><span><strong>Glacier</strong><small>Playlist · Snow</small></span></div>
+                  <div class="row"><b class="cv c3"></b><span><strong>Midnight Drive</strong><small>Playlist · 64 songs</small></span></div>
+                  <div class="row"><b class="cv c4"></b><span><strong>Lo-fi Frost</strong><small>Playlist · 120 songs</small></span></div>
+                  <div class="row"><b class="cv c5"></b><span><strong>Daily Mix 1</strong><small>Made for you</small></span></div>
+                  <div class="row"><b class="cv c6"></b><span><strong>Northern Lights</strong><small>Album · Aurora</small></span></div>
+                </div>
+              </aside>
+              <div class="app-main">
+                <div class="app-top"><span class="chip on">All</span><span class="chip">Music</span><span class="chip">Podcasts</span></div>
+                <h3>Good evening</h3>
+                <div class="tiles">
+                  <span><b class="cv c1"></b>Liked Songs</span>
+                  <span><b class="cv c2"></b>Glacier</span>
+                  <span><b class="cv c3"></b>Midnight Drive</span>
+                  <span><b class="cv c4"></b>Lo-fi Frost</span>
+                  <span><b class="cv c5"></b>Daily Mix 1</span>
+                  <span><b class="cv c6"></b>Northern Lights</span>
+                </div>
+                <h4>Made for you</h4>
+                <div class="cards">
+                  <figure><b class="cv c7"></b><figcaption>Discover Weekly</figcaption></figure>
+                  <figure><b class="cv c3"></b><figcaption>Release Radar</figcaption></figure>
+                  <figure><b class="cv c8"></b><figcaption>Chill Mix</figcaption></figure>
+                  <figure><b class="cv c2"></b><figcaption>Winter Acoustic</figcaption></figure>
+                  <figure><b class="cv c6"></b><figcaption>Deep Focus</figcaption></figure>
+                </div>
               </div>
-              <div class="demo-main">
-                <span class="sk" style="width: 38%; height: 14px"></span>
-                <div class="sk-cards"><span class="sk-card"></span><span class="sk-card"></span><span class="sk-card"></span><span class="sk-card"></span></div>
-              </div>
-              <div class="demo-player"><span class="sk-thumb"></span><span class="sk" style="width: 18%"></span><span class="sk" style="width: 40%; margin-left: auto; margin-right: auto"></span></div>
-            </div>
-            <div class="demo-scrim">
-              <div class="update-card" data-update-card></div>
+              <footer class="app-player">
+                <div class="now"><b class="cv c6"></b><span><strong>Aurora</strong><small>Northern Lights</small></span></div>
+                <div class="ctrl">
+                  <div class="btns">
+                    <svg viewBox="0 0 16 16"><path d="M12 3v10M11 8 4 3.5v9Z"/></svg>
+                    <span class="play"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></span>
+                    <svg viewBox="0 0 16 16"><path d="M4 3v10M5 8l7-4.5v9Z"/></svg>
+                  </div>
+                  <div class="seek"><small>1:24</small><i><b data-seek></b></i><small>3:52</small></div>
+                </div>
+                <div class="vol"><i><b></b></i></div>
+              </footer>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Trust strip -->
-      <section class="trust" aria-label="Highlights">
-        <div class="wrap">
-          <ul>
-            <li><i data-lucide="shield-check"></i><span><strong data-i18n="trust.1a">Never left broken</strong><span data-i18n="trust.1b">Falls back to stock Spotify if anything fails</span></span></li>
-            <li><i data-lucide="refresh-cw"></i><span><strong data-i18n="trust.2a">Fixes itself</strong><span data-i18n="trust.2b">Reapplied seconds after Spotify updates</span></span></li>
-            <li><i data-lucide="store"></i><span><strong data-i18n="trust.3a">Marketplace ready</strong><span data-i18n="trust.3b">Every Spicetify theme and extension</span></span></li>
-            <li><i data-lucide="feather"></i><span><strong data-i18n="trust.4a">Featherweight</strong><span data-i18n="trust.4b">Idle in the background, no windows</span></span></li>
-          </ul>
-        </div>
+      <!-- Statement -->
+      <section class="statement">
+        <p data-words data-i18n="statement">Spotify updates itself every few weeks. Every time, your themes and extensions disappear. Snowtify brings them back before you even notice.</p>
       </section>
 
-      <!-- Auto-repair -->
-      <section class="section" id="repair">
-        <div class="wrap split">
-          <div class="reveal">
-            <div class="section-head">
-              <p class="label" data-i18n="repair.label">Built to come back</p>
-              <h2 data-i18n="repair.title">Spotify updated? Already fixed.</h2>
-              <p data-i18n="repair.lead">Spotify updates itself and wipes every customization. Snowtify's guard notices within seconds and puts your setup back — before you even open a playlist.</p>
-            </div>
-            <ol class="timeline">
-              <li><div><strong data-i18n="repair.s1a">Spotify updates itself</strong><span data-i18n="repair.s1b">Its new files replace your theme and extensions.</span></div></li>
-              <li><div><strong data-i18n="repair.s2a">The guard notices</strong><span data-i18n="repair.s2b">A tiny check every few seconds spots the change.</span></div></li>
-              <li><div><strong data-i18n="repair.s3a">Everything comes back</strong><span data-i18n="repair.s3b">Snowtify reapplies your exact setup and restarts Spotify.</span></div></li>
+      <!-- Self-repair: sticky scroll scene -->
+      <section class="repair" id="repair" data-repair>
+        <div class="repair-sticky">
+          <div class="repair-copy">
+            <p class="eyebrow" data-i18n="repair.label">Self-repair</p>
+            <h2><span data-i18n="repair.t1">Spotify updated.</span> <em data-i18n="repair.t2">Already fixed.</em></h2>
+            <ol class="steps">
+              <li data-step="0"><span class="n">01</span><div><strong data-i18n="repair.s1a">Spotify updates itself</strong><p data-i18n="repair.s1b">The new version replaces your theme and extensions.</p></div></li>
+              <li data-step="1"><span class="n">02</span><div><strong data-i18n="repair.s2a">The guard notices</strong><p data-i18n="repair.s2b">A tiny check every few seconds spots the change.</p></div></li>
+              <li data-step="2"><span class="n">03</span><div><strong data-i18n="repair.s3a">Everything comes back</strong><p data-i18n="repair.s3b">Your exact setup is reapplied and Spotify restarts.</p></div></li>
             </ol>
-            <div class="safety"><i data-lucide="life-buoy"></i><p><strong data-i18n="repair.safeA">Never a broken Spotify.</strong> <span data-i18n="repair.safeB">If a brand-new Spotify isn't supported yet, Snowtify restores stock Spotify and tries again as soon as an update lands.</span></p></div>
+            <div class="track" aria-hidden="true"><i data-track></i></div>
           </div>
-
-          <div class="console reveal" data-console aria-label="Snowtify guard log">
-            <header><strong><span class="live-dot"></span>snowtify guard</strong><span data-i18n="repair.log">Live log</span></header>
-            <ol>
-              <li><time>10:49:04</time><span data-i18n="log.1">Spotify updated 1.3.6 → 1.3.9</span></li>
-              <li class="warn"><time>10:49:19</time><span data-i18n="log.2">Customization missing — confirming…</span></li>
-              <li><time>10:49:34</time><span data-i18n="log.3">Rebuilding backup for Spotify 1.3.9</span></li>
-              <li><time>10:51:58</time><span data-i18n="log.4">Theme, extensions and apps reapplied</span></li>
-              <li class="ok"><time>10:52:13</time><span data-i18n="log.5">✓ Repair completed · Spotify restarted</span></li>
-            </ol>
+          <div class="repair-stage">
+            <div class="mini" data-mini></div>
+            <div class="guard" data-guard aria-hidden="true">
+              <span class="guard-dot"></span>
+              <span class="guard-text" data-guard-text>Spotify 1.3.9 installed</span>
+            </div>
+            <div class="ver" aria-hidden="true"><span data-ver>1.3.6</span></div>
           </div>
         </div>
       </section>
 
       <!-- In-app updates -->
-      <section class="section section-alt" id="updates">
-        <div class="wrap split">
-          <div class="update-stage reveal">
-            <div class="update-card" data-update-card data-loop="false"></div>
-            <button class="btn btn-ghost btn-sm replay" type="button" data-replay><i data-lucide="rotate-ccw"></i><span data-i18n="updates.replay">Replay</span></button>
-          </div>
-          <div class="reveal">
-            <div class="section-head">
-              <p class="label" data-i18n="updates.label">Updates without commands</p>
-              <h2 data-i18n="updates.title">New version? It installs itself.</h2>
-              <p data-i18n="updates.lead">When a new Snowtify ships, you'll see it right inside Spotify. It downloads, reapplies your setup and restarts Spotify — no PowerShell, no copy and paste.</p>
-            </div>
-            <ul class="checks">
-              <li><i data-lucide="check"></i><span><strong data-i18n="updates.c1a">Keeps your setup.</strong> <span data-i18n="updates.c1b">Themes, extensions, custom apps and settings stay as they are.</span></span></li>
-              <li><i data-lucide="check"></i><span><strong data-i18n="updates.c2a">Follows Spicetify closely.</strong> <span data-i18n="updates.c2b">New Spicetify releases are merged and shipped within hours.</span></span></li>
-              <li><i data-lucide="check"></i><span><strong data-i18n="updates.c3a">Safe by design.</strong> <span data-i18n="updates.c3b">Only Spotify itself can ask the guard to update; websites can't.</span></span></li>
-            </ul>
-          </div>
+      <section class="updates" id="updates">
+        <div class="center" data-reveal>
+          <p class="eyebrow" data-i18n="updates.label">In-app updates</p>
+          <h2><span data-i18n="updates.t1">New version?</span> <em data-i18n="updates.t2">It installs itself.</em></h2>
+          <p class="sub" data-i18n="updates.lead">A new Snowtify shows up right inside Spotify. It downloads, reapplies your setup and restarts — no PowerShell, no copy and paste.</p>
         </div>
+        <div class="updates-stage" data-reveal>
+          <div class="halo" aria-hidden="true"></div>
+          <div class="update-card" data-update-card></div>
+        </div>
+        <ul class="facts" data-reveal>
+          <li><strong data-i18n="updates.f1a">Keeps your setup</strong><span data-i18n="updates.f1b">Themes, extensions and settings stay as they are.</span></li>
+          <li><strong data-i18n="updates.f2a">Close to Spicetify</strong><span data-i18n="updates.f2b">Upstream releases are merged within hours.</span></li>
+          <li><strong data-i18n="updates.f3a">Never left broken</strong><span data-i18n="updates.f3b">If anything fails, stock Spotify comes back.</span></li>
+        </ul>
       </section>
 
-      <!-- Features -->
-      <section class="section" id="features">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <p class="label" data-i18n="features.label">The essentials</p>
-            <h2 data-i18n="features.title">Everything Spicetify does. Without the babysitting.</h2>
-            <p data-i18n="features.lead">Snowtify is a stability-focused fork of Spicetify CLI, so the whole ecosystem keeps working.</p>
-          </div>
-          <div class="features reveal">
-            <article class="feature"><span class="ico"><i data-lucide="palette"></i></span><h3 data-i18n="f.1a">Themes</h3><p data-i18n="f.1b">Recolor and restyle every surface of Spotify, from Marketplace or your own CSS.</p></article>
-            <article class="feature"><span class="ico"><i data-lucide="puzzle"></i></span><h3 data-i18n="f.2a">Extensions</h3><p data-i18n="f.2b">Add features to the player: lyrics, shuffle tweaks, stats and hundreds more.</p></article>
-            <article class="feature"><span class="ico"><i data-lucide="layout-grid"></i></span><h3 data-i18n="f.3a">Custom apps</h3><p data-i18n="f.3b">Whole new pages inside Spotify, including Marketplace itself.</p></article>
-            <article class="feature"><span class="ico"><i data-lucide="stethoscope"></i></span><h3 data-i18n="f.4a">Doctor &amp; logs</h3><p data-i18n="f.4b"><code>snowtify doctor</code> checks everything without touching it; <code>logs</code> shows what happened.</p></article>
-            <article class="feature"><span class="ico"><i data-lucide="user-check"></i></span><h3 data-i18n="f.5a">Your theme stays yours</h3><p data-i18n="f.5b">Snowtify never switches your theme. Install, update, repair — your look is untouched.</p></article>
-            <article class="feature"><span class="ico"><i data-lucide="code-2"></i></span><h3 data-i18n="f.6a">Open source</h3><p data-i18n="f.6b">LGPL-2.1, built on Spicetify CLI. Read every line on GitHub.</p></article>
-          </div>
+      <!-- Install -->
+      <section class="install" id="install">
+        <div class="center" data-reveal>
+          <p class="eyebrow" data-i18n="install.label">Install</p>
+          <h2><span data-i18n="install.t1">One command.</span> <em data-i18n="install.t2">Then it snows.</em></h2>
         </div>
-      </section>
-
-      <!-- Themes -->
-      <section class="section section-alt" id="themes">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="label" data-i18n="themes.label">Your style</p>
-            <h2 data-i18n="themes.title">Spotify, your way.</h2>
-            <p data-i18n="themes.lead">Hundreds of community themes from Marketplace work out of the box.</p>
-          </div>
-          <div class="gallery reveal">
-            <figure><img src="assets/showcase/1.png" alt="Pastel theme for Spotify" loading="lazy" /><figcaption>Pastel</figcaption></figure>
-            <figure><img src="assets/showcase/2.png" alt="Minimal theme for Spotify" loading="lazy" /><figcaption>Minimal</figcaption></figure>
-            <figure><img src="assets/showcase/6.png" alt="Electric theme for Spotify" loading="lazy" /><figcaption>Electric</figcaption></figure>
-          </div>
-          <p class="credit"><span data-i18n="themes.credit">Theme screenshots from</span> <a href="https://github.com/spicetify/docs" target="_blank" rel="noreferrer">spicetify/docs</a> (LGPL-2.1).</p>
+        <div class="term" data-term data-reveal>
+          <div class="term-bar"><i></i><i></i><i></i><span>Windows PowerShell</span><button type="button" class="replay" data-term-replay data-i18n="install.replay">Replay</button></div>
+          <pre class="term-body" data-term-body aria-label="Snowtify installer demo"></pre>
         </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="section" id="faq">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <p class="label" data-i18n="faq.label">Questions</p>
-            <h2 data-i18n="faq.title">Good to know</h2>
-          </div>
-          <div class="faq reveal">
-            <details><summary data-i18n="faq.q1">I already use Spicetify. Will I lose anything?</summary><p data-i18n="faq.a1">No. Snowtify uses the same configuration folder, so your themes, extensions and Marketplace stay exactly as they are.</p></details>
-            <details><summary data-i18n="faq.q2">What happens when Spotify updates?</summary><p data-i18n="faq.a2">The guard reapplies Snowtify automatically, usually within a minute. If that Spotify version isn't supported yet, it restores stock Spotify so it keeps working and retries when a Snowtify update is out.</p></details>
-            <details><summary data-i18n="faq.q3">Does the guard slow my PC down?</summary><p data-i18n="faq.a3">No. It reads one folder every few seconds and otherwise sleeps. It only does real work right after Spotify updates.</p></details>
-            <details><summary data-i18n="faq.q4">Is it safe?</summary><p data-i18n="faq.a4">Snowtify only touches Spotify's own interface files and keeps a clean backup. The guard listens only on your own computer and only accepts requests from Spotify.</p></details>
-            <details><summary data-i18n="faq.q5">How do I remove it?</summary><p data-i18n="faq.a5">Run the uninstaller from the docs. It restores Spotify first, then removes Snowtify; your other Spicetify settings are left alone.</p></details>
-          </div>
+        <div class="cmd cmd-lg" data-reveal>
+          <span class="cmd-prompt" aria-hidden="true">PS&gt;</span>
+          <code id="cmd-install">iwr -useb https://raw.githubusercontent.com/BySnow0/snowtify/main/install.ps1 | iex</code>
+          <button type="button" class="copy" data-copy="cmd-install" aria-label="Copy">
+            <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+            <svg class="i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>
+          </button>
         </div>
-      </section>
-
-      <!-- CTA -->
-      <section class="cta">
-        <canvas class="snow" aria-hidden="true"></canvas>
-        <div class="wrap reveal">
-          <img class="cta-logo" src="assets/snowtify-icon.png" alt="" width="64" height="64" />
-          <h2 data-i18n="cta.title">Make Spotify yours.</h2>
-          <p data-i18n="cta.lead">One command. Then it takes care of itself.</p>
-          <div class="install-box">
-            <span class="prompt">PS&gt;</span>
-            <code id="install-cmd-2">iwr -useb https://raw.githubusercontent.com/SnoW-099/snowtify/main/install.ps1 | iex</code>
-            <button class="copy-btn" type="button" data-copy="install-cmd-2"><i data-lucide="copy"></i><span data-i18n="copy">Copy</span></button>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-ghost" href="docs.html"><i data-lucide="book-open"></i><span data-i18n="hero.docs">Read the docs</span></a>
-            <a class="btn btn-ghost" href="https://github.com/SnoW-099/snowtify" target="_blank" rel="noreferrer"><i data-lucide="github"></i>GitHub</a>
-          </div>
-        </div>
+        <p class="hint center" data-reveal data-i18n="install.hint">Run it as your normal user. Already on Spicetify? Nothing is lost — same config, same Marketplace.</p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <a class="brand" href="index.html"><img src="assets/snowtify-icon.png" alt="" width="24" height="24" /><span>Snowtify</span></a>
-        <p data-i18n="footer.by">An independent project by SnoW-099, based on Spicetify CLI. Not affiliated with Spotify.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <span data-i18n="footer.by">An independent project based on Spicetify CLI. Not affiliated with Spotify.</span>
         <nav aria-label="Footer">
           <a href="docs.html" data-i18n="nav.docs">Docs</a>
-          <a href="https://github.com/SnoW-099/snowtify/releases" target="_blank" rel="noreferrer" data-i18n="footer.releases">Releases</a>
-          <a href="https://github.com/SnoW-099/snowtify" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/BySnow0/snowtify/releases" target="_blank" rel="noreferrer" data-i18n="footer.releases">Releases</a>
+          <a href="https://github.com/BySnow0/snowtify" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </div>
+      <div class="wordmark" aria-hidden="true" data-wordmark>snowtify</div>
     </footer>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check"></i><span data-i18n="copied">Copied to clipboard</span></div>
   </body>
 </html>

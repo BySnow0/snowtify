@@ -1,0 +1,5 @@
+# Snowtify — every crawler is welcome, search engines and AI assistants alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://snowtify.netlify.app/sitemap.xml

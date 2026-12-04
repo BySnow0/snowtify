@@ -1,0 +1,14 @@
+# Snowtify
+
+> Snowtify is a free, open-source (LGPL-2.1) fork of Spicetify CLI for Windows that customizes the Spotify desktop app with themes, extensions, custom apps and Marketplace, and keeps them working: a background guard reapplies everything after Spotify updates itself, and new Snowtify versions install from inside Spotify.
+
+- Install (PowerShell, normal user): `iwr -useb https://raw.githubusercontent.com/BySnow0/snowtify/main/install.ps1 | iex`
+- Compatible with existing Spicetify setups: same config folder, same Marketplace.
+- If a new Spotify version is not supported yet, Snowtify restores stock Spotify so it keeps working.
+- Not affiliated with Spotify.
+
+## Links
+- [Website](https://snowtify.netlify.app/)
+- [Documentation](https://snowtify.netlify.app/docs.html)
+- [Source code](https://github.com/BySnow0/snowtify)
+- [Releases](https://github.com/BySnow0/snowtify/releases)

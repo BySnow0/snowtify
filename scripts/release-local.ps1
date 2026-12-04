@@ -29,7 +29,7 @@ param(
 # they are judged by exit code instead (Windows PowerShell 5.1 would throw).
 $ErrorActionPreference = 'Continue'
 $PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
-$Repo = 'SnoW-099/snowtify'
+$Repo = 'BySnow0/snowtify'
 $Upstream = 'spicetify/cli'
 $PackagedPaths = @('CustomApps', 'Extensions', 'Themes', 'jsHelper', 'globals.d.ts', 'css-map.json')
 $Targets = @(

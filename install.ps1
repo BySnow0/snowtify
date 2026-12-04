@@ -73,7 +73,7 @@ $installWork = {
   try {
     if (-not $state.Version) {
       $state.Step = 'Finding the latest version'
-      $latestRelease = Invoke-RestMethod -Uri 'https://api.github.com/repos/SnoW-099/snowtify/releases/latest'
+      $latestRelease = Invoke-RestMethod -Uri 'https://api.github.com/repos/BySnow0/snowtify/releases/latest'
       $state.Version = $latestRelease.tag_name -replace '^v', ''
     }
     $state.Done.Add("Latest version: v$($state.Version)") | Out-Null
@@ -81,7 +81,7 @@ $installWork = {
     $state.Step = "Downloading Snowtify v$($state.Version)"
     $architecture = switch ($env:PROCESSOR_ARCHITECTURE) { 'AMD64' { 'x64' } 'ARM64' { 'arm64' } default { 'x32' } }
     $parameters = @{
-      Uri             = "https://github.com/SnoW-099/snowtify/releases/download/v$($state.Version)/snowtify-$($state.Version)-windows-$architecture.zip"
+      Uri             = "https://github.com/BySnow0/snowtify/releases/download/v$($state.Version)/snowtify-$($state.Version)-windows-$architecture.zip"
       UseBasicParsing = $true
       OutFile         = $archivePath
     }

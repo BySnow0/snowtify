@@ -27,7 +27,7 @@ var (
 const (
 	productName = "Snowtify"
 	commandName = "snowtify"
-	projectURL  = "https://github.com/SnoW-099/snowtify"
+	projectURL  = "https://github.com/BySnow0/snowtify"
 )
 
 var (

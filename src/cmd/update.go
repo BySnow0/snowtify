@@ -26,7 +26,7 @@ func Update(currentVersion string) bool {
 	}
 
 	utils.PrintInfo("Latest release: " + tagName)
-	var assetURL string = "https://github.com/SnoW-099/snowtify/releases/download/v" + tagName + "/snowtify-" + tagName + "-" + runtime.GOOS + "-"
+	var assetURL string = "https://github.com/BySnow0/snowtify/releases/download/v" + tagName + "/snowtify-" + tagName + "-" + runtime.GOOS + "-"
 	var location string = os.TempDir() + "/snowtify-" + tagName
 
 	if runtime.GOARCH == "386" && runtime.GOOS == "windows" {
